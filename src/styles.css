@@ -1,0 +1,86 @@
+html, body, #root, .app {
+  height: 100%;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+    Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.app.theme-dark {
+  --bg: #0b1021;
+  --fg: #e5e7eb;
+}
+
+.app.theme-light {
+  --bg: #f5f7fb;
+  --fg: #111827;
+}
+
+canvas {
+  display: block;
+}
+
+.panel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px;
+  min-width: 220px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.panel-row {
+  display: grid;
+  gap: 6px;
+}
+
+.panel button,
+.panel select,
+.panel input[type="text"],
+.panel input[type="range"] {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.panel button { cursor: pointer; }
+.panel button:hover,
+.panel select:hover,
+.panel input[type="text"]:hover,
+.panel input[type="range"]:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.drop-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--fg);
+  pointer-events: none;
+  background: rgba(0, 0, 0, 0.25);
+  border: 2px dashed rgba(255, 255, 255, 0.35);
+}
